@@ -12,9 +12,13 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "7.4.0",
     "@astrojs/starlight": "0.41.2",
-    "astro": "7.0.5",
+    "astro": "7.5.1",
     "remark-gfm": "^4.0.1",
-    "sharp": "^0.34.5"
+    "sharp": "^0.35.6"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
   }
 }
