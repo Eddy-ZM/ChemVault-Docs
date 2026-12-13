@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { unified } from '@astrojs/markdown-remark';
 import remarkGfm from 'remark-gfm';
+import { markPublicLinks } from './src/public-links.mjs';
 
 export default defineConfig({
   site: 'https://docs.chemvault.science',
@@ -9,115 +10,37 @@ export default defineConfig({
     enabled: false,
   },
   markdown: {
-    processor: unified({ remarkPlugins: [remarkGfm] }),
+    processor: unified({ remarkPlugins: [remarkGfm], rehypePlugins: [markPublicLinks] }),
   },
   integrations: [
     starlight({
-      title: 'ChemVault',
-      description:
-        'ChemVault is a commercial SaaS workspace for chemistry operations, workflows, approvals, assets, access control and team visibility.',
-      logo: {
-        src: './src/assets/chemvault-logo-mark.png',
-        alt: 'ChemVault',
+      title: 'ChemVault Docs',
+      description: 'ChemVault 化学知识库与分子工作站使用手册，介绍结构测量、本地备份和相关服务。',
+      locales: { root: { label: '简体中文', lang: 'zh-CN' } },
+      favicon: '/cv/mark.svg',
+      customCss: ['./src/styles/custom.css'],
+      components: {
+        Header: './src/components/DocsHeader.astro',
+        SkipLink: './src/components/DocsSkipLink.astro',
+        ThemeProvider: './src/components/ThemeProvider.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
+        Footer: './src/components/DocsFooter.astro',
       },
-      favicon: '/favicon.ico',
-      customCss: ['./src/styles/custom.css', './src/styles/exhibition-theme.css'],
       lastUpdated: true,
       disable404Route: true,
       head: [
-        {
-          tag: 'link',
-          attrs: {
-            rel: 'icon',
-            href: '/favicon.ico',
-            sizes: 'any',
-          },
-        },
-        {
-          tag: 'link',
-          attrs: {
-            rel: 'icon',
-            href: '/assets/favicon-192.png',
-            type: 'image/png',
-            sizes: '192x192',
-          },
-        },
-        {
-          tag: 'link',
-          attrs: {
-            rel: 'icon',
-            href: '/assets/favicon.svg',
-            type: 'image/svg+xml',
-          },
-        },
-        {
-          tag: 'link',
-          attrs: {
-            rel: 'apple-touch-icon',
-            href: '/assets/chemvault-apple-touch-icon.png',
-          },
-        },
-        {
-          tag: 'meta',
-          attrs: {
-            name: 'theme-color',
-            content: '#07111f',
-          },
-        },
-        {
-          tag: 'meta',
-          attrs: {
-            name: 'application-name',
-            content: 'ChemVault',
-          },
-        },
-        {
-          tag: 'meta',
-          attrs: {
-            property: 'og:title',
-            content: 'ChemVault',
-          },
-        },
-        {
-          tag: 'meta',
-          attrs: {
-            property: 'og:description',
-            content:
-              'A commercial SaaS workspace for controlled chemistry operations, workflows, approvals, assets and team visibility.',
-          },
-        },
-        {
-          tag: 'meta',
-          attrs: {
-            property: 'og:type',
-            content: 'website',
-          },
-        },
-        {
-          tag: 'meta',
-          attrs: {
-            property: 'og:url',
-            content: 'https://docs.chemvault.science/',
-          },
-        },
-        {
-          tag: 'meta',
-          attrs: {
-            name: 'twitter:card',
-            content: 'summary',
-          },
-        },
-        {
-          tag: 'script',
-          attrs: {
-            src: '/cv-docs.js',
-            defer: true,
-          },
-        },
+        { tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: '/cv/inter-400-v1.woff2', crossorigin: 'anonymous' } },
+        { tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: '/cv/inter-600-v1.woff2', crossorigin: 'anonymous' } },
+        { tag: 'link', attrs: { rel: 'preload', as: 'style', href: '/cv/shell.css' } },
+        { tag: 'link', attrs: { rel: 'stylesheet', href: '/cv/design.css' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/assets/chemvault-apple-touch-icon.png' } },
+        { tag: 'meta', attrs: { name: 'application-name', content: 'ChemVault Docs' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#f7f8fa' } },
+        { tag: 'script', attrs: { src: '/cv/suite.js', defer: true } },
       ],
       sidebar: [
         {
-          label: 'Home',
+          label: '文档首页',
           link: '/',
         },
         {
@@ -148,7 +71,7 @@ export default defineConfig({
               slug: 'manual/chemvault-website',
             },
             {
-              label: '知识记录',
+              label: '知识库与分子工作站',
               slug: 'manual/knowledge-records',
             },
             {
@@ -260,17 +183,19 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Launch ChemVault',
+          label: '返回 ChemVault',
           link: 'https://chemvault.science',
           attrs: {
+            'data-cv-link': 'main',
             target: '_blank',
             rel: 'noreferrer',
           },
         },
         {
-          label: 'Launch Lab',
+          label: '打开 Lab',
           link: 'https://lab.chemvault.science',
           attrs: {
+            'data-cv-link': 'lab',
             target: '_blank',
             rel: 'noreferrer',
           },
@@ -279,6 +204,7 @@ export default defineConfig({
           label: 'User Center',
           link: 'https://user.chemvault.science',
           attrs: {
+            'data-cv-link': 'user',
             target: '_blank',
             rel: 'noreferrer',
           },
@@ -287,6 +213,7 @@ export default defineConfig({
           label: 'Download Center',
           link: 'https://download.chemvault.science',
           attrs: {
+            'data-cv-link': 'download',
             target: '_blank',
             rel: 'noreferrer',
           },

@@ -1,125 +1,52 @@
-﻿---
-title: 知识记录教程
-description: 化合物、试剂、材料、方法、谱学、图谱、档案和资料库的使用说明。
+---
+title: 知识库与分子工作站
+description: 用环己烷椅式构象练习选择原子、测量和标注。查找分子，识别来源，保存并在另一个浏览器恢复工作。
 ---
 
-ChemVault 的公开知识页面围绕 chemical records 和 research context 组织。你可以把它理解为一套面向化学学习、科研整理和知识检索的结构化目录。
+[Knowledge](https://chemvault.science/knowledge) 收录化学概念、反应、方法和学习指南。[Molecules](https://chemvault.science/molecules) 按分子身份整理记录。带有 **3D model** 的条目可以直接打开结构。
 
-## Compound Search
+## 从环己烷开始
 
-Compound Search 用于搜索化合物、分子式、标识符、本地记录和研究主题。
+1. 打开[环己烷椅式构象指南](https://chemvault.science/knowledge/cyclohexane-chair)。先观察图中的六元环，再选择 **Open in Workbench**。
+2. 在三维视图拖动旋转。观察标为 **Axial H7** 和 **Equatorial H8** 的氢原子。它们的编号对应这个示例的原始结构。
+3. 选择 **C1** 和 **C2**，点击 **Measure**。这份构象给出的距离为 **1.5264 Å**。
+4. 点击 **Clear** 清空选择，再按 **C2、C1、C3** 的顺序选择三个原子。再次测量，得到以 **C1** 为顶点的夹角 **111.636°**。
+5. 保持选择，点击 **Annotate**，写下标注并确认。也可以在 **Notes** 中记录整份结构的观察。
 
-使用方式：
+> 这些数值由示例坐标计算得出。更换构象后结果可能不同。**2D** 视图用于查看连接关系，测量时请使用带三维坐标的结构。
 
-1. 进入主站 **Compounds** 页面。
-2. 输入名称、分子式、SMILES、反应意图或关键词。
-3. 通过主要筛选和高级筛选收窄结果。
-4. 在结果页切换本地记录、academic search 或 session imports。
-5. 打开记录详情，继续查看关联试剂、材料、方法或图谱。
+## 保存与备份
+
+点击 **Save**，看到 **Saved in this browser** 后刷新页面，核对笔记和测量。也可以从 [My Vault](https://chemvault.science/vault) 重新打开这份工作。公开条目上的 **Save** 用于收藏链接。
+
+要换浏览器或设备，请在工作站中选择 **Export**，下载 `.cvault` 工作区。到新的浏览器打开 [Workbench](https://chemvault.science/workbench)，选择该文件并打开，核对结构、标注和附件。只导出结构文件会丢失工作区里的笔记和视图设置。
+
+本地工作区不会随账号或 [Files](/manual/files/) 自动同步。清除站点数据前请先备份。备份文件含有私人内容，未经加密，请妥善保存。
+
+## 查找其他分子
+
+<span id="compound-search"></span>
+
+在[主站搜索](https://chemvault.science/search)中输入名称、别名、分子式或已收录的标识符。名称和化学式都可能对应多个对象，选择前要核对详情中的标识符。
+
+| 输入示例 | 可以核对什么 |
+| --- | --- |
+| `caffeine` 或 `1,3,7-trimethylxanthine` | [咖啡因](https://chemvault.science/molecules/caffeine)的名称和别名 |
+| `CID 2519` 或 `CAS 58-08-2` | 两类标识符分别指向哪条记录 |
+| C<sub>8</sub>H<sub>8</sub>O | 乙酰苯与氧化苯乙烯有相同分子式，结构不同 |
+
+**Type** 和 **Topic** 用于限定类型和主题。在分子目录中选择 **With 3D model** 只看有结构的记录。**Generated series** 是按规则列出的候选条目，不能据此确定唯一结构。
+
+主站首先查询公开目录。只有主动点击 **Search PubChem** 才会把显示的名称或数字 CID 发送给 NCBI PubChem。提交前请确认查询内容可以公开。私人笔记和本地文件不在公开搜索结果中。
 
 ## 记录阅读顺序
 
-打开一条知识记录后，建议按以下顺序阅读：
+先看标题、类型、摘要和标识符，再看 **Sources**。记录可能是目录摘要、教学例子或尚待审核的材料。没有原始来源时请另行查证。[公开数据说明](https://chemvault.science/pages/public-data)介绍原目录的范围。
 
-1. 先看标题、record type 和简短摘要。
-2. 再看结构、公式、标识符或主题分类。
-3. 查看 linked context，理解它和试剂、方法、谱图或 Dossier 的关系。
-4. 阅读 evidence 或 source 相关说明。
-5. 最后根据任务跳转到 Files、Extract、Molecule Studio 或 Docs 参考页面。
+<span id="research-workbench"></span>
 
-## Research Workbench
+## 按研究主题浏览
 
-Research Workbench 是研究型记录查看区，用于从多个角度阅读同一主题。
+旧版网站的专题入口现在汇入 **Knowledge**。在类型筛选中选择试剂、材料、方法、谱学、机理或研究档案，再填写主题词。旧链接保留可识别的对象或查询条件。
 
-常见视角：
-
-- Reaction systems：反应体系和相关条件。
-- Evidence graph：记录之间的证据关系。
-- Research lenses：用不同研究视角切换记录。
-- Linked context：相关化合物、方法、试剂和来源。
-
-## Reagents
-
-Reagents 页面用于浏览试剂和转化记录。适合回答“这个试剂通常用于什么”“限制是什么”“和哪些反应相关”。
-
-阅读建议：
-
-- 先看试剂用途和 scope。
-- 再看典型底物、条件、限制和注意事项。
-- 最后跳转到相关反应或方法页。
-
-## Materials
-
-Materials 页面聚焦材料记录和材料科学上下文。适合整理材料属性、应用方向、来源信息和相关论文线索。
-
-## Methods
-
-Methods 页面用于查看方法、协议、证据标准和可重复性说明。它比普通笔记更强调 workflow、review、reproducibility 和 evidence。
-
-阅读建议：
-
-1. 先看方法目标。
-2. 再看输入材料、输出结果和判断标准。
-3. 如果需要操作文件或数据，转到 Files 或 Extract。
-
-## Spectroscopy Workbench
-
-Spectroscopy Workbench 用于结构证明和谱学推理记录。
-
-适合场景：
-
-- 查看 NMR、IR、MS、UV-vis 等证据说明。
-- 对比结构和光谱证据。
-- 整理“为什么这个谱图支持这个结构”的推理链。
-
-## Mechanism Atlas
-
-Mechanism Atlas 将反应机制作为 graph 来组织，关注 substrate assumptions、rate-law clues、stereochemical consequences 和 failure modes。
-
-使用方式：
-
-1. 从 Atlas 页面进入机制图谱。
-2. 查看节点之间的反应和证据关系。
-3. 结合 Workbench 或 Reagents 阅读上下文。
-
-## Dossiers
-
-Dossiers 是结构化研究档案。它适合把一个主题、一个项目或一个结论相关的证据集中展示。
-
-常见内容：
-
-- claim 或 research question
-- supporting records
-- evidence summary
-- related compounds
-- related methods
-
-## Library
-
-Library 是学术概念和来源感知参考材料的集合。它适合查术语、背景、概念关系和文献上下文。
-
-## Public Data
-
-Public Data 提供公开记录索引的说明和下载入口。它适合做浏览和索引参考，不等于完整实验数据库。
-
-## 适合与不适合
-
-| 适合 | 不适合 |
-| --- | --- |
-| 学习化学概念。 | 直接替代原始文献。 |
-| 查找化合物和相关主题。 | 作为安全操作标准。 |
-| 建立研究主题地图。 | 作为医疗、法律或商业承诺。 |
-| 找到进入 Files、Extract 或 Molecule Studio 的线索。 | 代替人工审核的科研数据。 |
-
-## 与 Molecule Studio 的配合
-
-- 如果记录中有 SMILES、InChIKey 或 CID，可以复制到 Molecule Studio。
-- 如果需要报告截图，使用 3D Viewer 导出 PNG。
-- 如果需要保存结构文件，导出 SDF、Molfile、XYZ 或 PDB 后放入 Files。
-
-## 相关链接
-
-- [ChemVault 主站](https://chemvault.science)
-- [中文站](https://chemvault-zh.pages.dev)
-- [术语表](/manual/glossary/)
-- [跨产品工作流](/manual/workflows/)
+独立的 [Molecule Studio](/manual/molecule-studio/) 有自己的结构工具和数据入口。要了解其他服务如何处理文件，请看[产品地图](/manual/product-map/)和[文件工作流](/manual/workflows/)。

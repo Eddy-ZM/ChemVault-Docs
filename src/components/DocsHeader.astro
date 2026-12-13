@@ -1,0 +1,16 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import ThemeSelect from './ThemeSelect.astro';
+---
+<div class="cv-bar docs-bar">
+  <cv-products site="docs"></cv-products>
+  <Search />
+  <div class="docs-theme-desktop"><ThemeSelect /></div>
+  <cv-tools site="docs"></cv-tools>
+</div>
+<script>
+  // Starlight supplies the platform-specific shortcut. Include its visible text for voice control.
+  const open = document.querySelector('site-search button[data-open-modal]');
+  const keys = open?.querySelector('kbd')?.textContent?.trim();
+  if (open && keys) open.setAttribute('aria-label', open.getAttribute('aria-label') + ' ' + keys);
+</script>

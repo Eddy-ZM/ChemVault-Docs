@@ -1,0 +1,29 @@
+<!-- Before first paint. Keep Starlight's per-origin preference, including its empty string for Auto. -->
+<script is:inline>
+  (() => {
+    const key = 'starlight-theme';
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    let selected = 'light';
+    try {
+      const value = localStorage.getItem(key);
+      if (value === '' || value === 'auto') selected = 'auto';
+      else if (value === 'dark') selected = 'dark';
+    } catch { /* A preference can still be chosen for this page. */ }
+    function apply() {
+      const dark = selected === 'dark' || (selected === 'auto' && system.matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      const color = document.querySelector('meta[name="theme-color"]');
+      if (color) color.content = dark ? '#111823' : '#f7f8fa';
+      for (const field of document.querySelectorAll('[data-docs-theme]')) field.value = selected;
+    }
+    apply();
+    document.addEventListener('DOMContentLoaded', apply, { once: true });
+    system.addEventListener('change', apply);
+    document.addEventListener('change', event => {
+      if (!event.target.matches('[data-docs-theme]')) return;
+      selected = event.target.value;
+      apply();
+      try { localStorage.setItem(key, selected === 'auto' ? '' : selected); } catch {}
+    });
+  })();
+</script>
