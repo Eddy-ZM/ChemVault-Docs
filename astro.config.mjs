@@ -3,6 +3,7 @@ import starlight from '@astrojs/starlight';
 import { unified } from '@astrojs/markdown-remark';
 import remarkGfm from 'remark-gfm';
 import { markPublicLinks } from './src/public-links.mjs';
+import { designUrl } from './src/design-url.mjs';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 
@@ -46,12 +47,12 @@ export default defineConfig({
       head: [
         { tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: '/cv/inter-400-v1.woff2', crossorigin: 'anonymous' } },
         { tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: '/cv/inter-600-v1.woff2', crossorigin: 'anonymous' } },
-        { tag: 'link', attrs: { rel: 'preload', as: 'style', href: '/cv/shell.css?v=79e6d8feee01' } },
-        { tag: 'link', attrs: { rel: 'stylesheet', href: '/cv/design.css?v=79e6d8feee01' } },
+        { tag: 'link', attrs: { rel: 'preload', as: 'style', href: designUrl('/cv/shell.css?v=79e6d8feee01') } },
+        { tag: 'link', attrs: { rel: 'stylesheet', href: designUrl('/cv/design.css?v=79e6d8feee01') } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/assets/chemvault-apple-touch-icon.png' } },
         { tag: 'meta', attrs: { name: 'application-name', content: 'ChemVault Docs' } },
         { tag: 'meta', attrs: { name: 'theme-color', content: '#f7f8fa' } },
-        { tag: 'script', attrs: { src: '/cv/suite.js?v=79e6d8feee01', defer: true } },
+        { tag: 'script', attrs: { src: designUrl('/cv/suite.js?v=79e6d8feee01'), defer: true } },
       ],
       sidebar: [
         { label: '文档首页', link: '/' },

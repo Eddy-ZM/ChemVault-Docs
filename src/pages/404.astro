@@ -1,5 +1,6 @@
 ---
 import ThemeProvider from '../components/ThemeProvider.astro';
+import { designUrl } from '../design-url.mjs';
 ---
 <!doctype html>
 <html lang="zh-CN">
@@ -10,9 +11,9 @@ import ThemeProvider from '../components/ThemeProvider.astro';
     <meta name="theme-color" content="#f7f8fa" />
     <title>找不到文档 | ChemVault Docs</title>
     <link rel="icon" href="/cv/mark.svg" type="image/svg+xml" />
-    <link rel="preload" as="style" href="/cv/shell.css?v=79e6d8feee01" />
-    <link rel="stylesheet" href="/cv/design.css?v=79e6d8feee01" />
-    <script is:inline defer src="/cv/suite.js?v=79e6d8feee01"></script>
+    <link rel="preload" as="style" href={designUrl('/cv/shell.css?v=79e6d8feee01')} />
+    <link rel="stylesheet" href={designUrl('/cv/design.css?v=79e6d8feee01')} />
+    <script is:inline defer src={designUrl('/cv/suite.js?v=79e6d8feee01')}></script>
     <ThemeProvider />
   </head>
   <body>
