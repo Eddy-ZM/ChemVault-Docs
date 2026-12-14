@@ -1,0 +1,96 @@
+// Equivalent terms used in the manual. No document IDs, paths or fixed page order.
+const names = [
+  ['环己烷', 'cyclohexane'],
+  ['咖啡因', 'caffeine', '1,3,7-trimethylxanthine'],
+  ['键角', 'bond angle'],
+  ['键长', 'bond length'],
+  ['工作区备份', 'workspace backup'],
+];
+
+const clean = (value = '') => value.normalize('NFKC').replace(/\s+/gu, ' ').trim();
+const fold = (value) => clean(value).toLowerCase();
+
+export function parseSearch(raw) {
+  const input = fold(raw);
+  const quoted = /^["“](.*)["”]$/u.exec(input);
+  const query = (quoted?.[1] ?? input).trim();
+  const equivalents = quoted ? [] : names.find(group => group.includes(query)) || [];
+  return {
+    query,
+    terms: [...new Set([query, ...equivalents])],
+    // Keep contiguous Chinese words intact. A single matching character is not a phrase.
+    words: quoted ? [query] : query.split(' '),
+  };
+}
+
+function snippet(source, term) {
+  const text = source.replace(/\s+/gu, ' ').trim();
+  const start = Math.max(0, text.toLowerCase().indexOf(term) - 36);
+  const end = Math.min(text.length, start + 122);
+  return (start ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+}
+
+// Pagefind provides candidates, full document text and section anchors. Its native
+// score breaks ties within a field, never outranking a stronger complete match.
+export function matchDocument(doc, search) {
+  const title = doc.meta.title || '';
+  const description = doc.meta.description || '';
+  const headings = (doc.anchors || []).filter(a => /^h[2-6]$/.test(a.element) && a.id);
+  const fields = [title, description, doc.content].map(fold);
+  const [name, summary, body] = fields;
+  let best;
+  for (const term of search.terms) {
+    if (!term) continue;
+    const heading = headings.find(h => fold(h.text).includes(term));
+    const level = name === term ? 6 : name.includes(term) ? 5 : heading ? 4 :
+      summary.includes(term) ? 3 : body.includes(term) ? 2 : 0;
+    const weight = 2 * level + Number(term === search.query);
+    if (level && (!best || weight > best.weight)) {
+      best = { term, weight, heading };
+    }
+  }
+  if (!best && search.words.length > 1 && search.words.every(word => fields.some(text => text.includes(word)))) {
+    best = { term: search.words.find(word => body.includes(word)) || search.words[0], weight: 1 };
+  }
+  if (!best) return null;
+
+  const { term, weight, heading } = best;
+  const text = summary.includes(term) || (!body.includes(term) && description) ? description : doc.content;
+  return {
+    title, path: doc.url, section: heading?.text, fragment: heading?.id,
+    excerpt: snippet(text, term), term, weight,
+  };
+}
+
+export async function searchDocs(pagefind, input, current = () => true) {
+  const search = parseSearch(input);
+  if (!search.query) return [];
+  const batches = await Promise.all(search.terms.map(term => pagefind.search(term)));
+  const hits = new Map();
+  for (const batch of batches) {
+    for (const hit of batch.results) {
+      if (!hits.has(hit.id)) hits.set(hit.id, hit);
+    }
+  }
+  const candidates = Array.from(hits.values());
+  const ranked = [];
+  // Bound concurrent fragment requests and let a newer query stop stale work.
+  for (let i = 0; i < candidates.length && current(); i += 8) {
+    const chunk = candidates.slice(i, i + 8);
+    const docs = await Promise.all(chunk.map(hit => hit.data()));
+    docs.forEach((doc, index) => {
+      const match = matchDocument(doc, search);
+      if (match) ranked.push({ ...match, score: chunk[index].score });
+    });
+  }
+  return ranked.sort((a, b) => b.weight - a.weight || b.score - a.score);
+}
+
+export function docsHref(result, origin) {
+  const url = new URL(result.path, origin);
+  if (url.origin !== origin || url.username || url.password || url.pathname.startsWith('//')) {
+    throw new Error('Unexpected document URL');
+  }
+  if (result.fragment) url.hash = result.fragment;
+  return url.pathname + url.search + url.hash;
+}

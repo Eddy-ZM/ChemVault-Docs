@@ -56,7 +56,6 @@ body .page > header.header { padding: 0; }
   height: var(--cv-header);
   justify-content: flex-start;
 }
-.docs-bar site-search { display: block; margin-inline: auto; min-width: 0; }
 .docs-bar [data-open-modal], .docs-theme select, starlight-menu-button button {
   color: var(--cv-text);
   background-color: var(--cv-surface);
@@ -65,21 +64,12 @@ body .page > header.header { padding: 0; }
   cursor: pointer;
   box-shadow: none;
 }
-.docs-bar [data-open-modal] {
-  height: 2.375rem;
-  padding-inline: .75rem;
-  width: min(25rem, 32vw);
-  max-width: none;
-}
 .docs-bar [data-open-modal]:hover, .docs-theme select:hover,
 starlight-menu-button button:hover, starlight-menu-button[aria-expanded="true"] button {
   background: var(--cv-selected);
   color: var(--cv-primary);
   border-color: currentColor;
 }
-.docs-bar [data-open-modal] > kbd { color: var(--cv-muted); background-color: var(--cv-subtle); border-radius: 2px; }
-.docs-bar dialog { --pagefind-ui-border-radius: var(--cv-radius); }
-.docs-bar .dialog-frame { border-radius: var(--cv-popup); }
 .docs-theme select { min-height: 2.375rem; padding-inline: .5rem; font: inherit; font-size: .875rem; }
 starlight-menu-button button { padding: .5rem; }
 .sidebar-pane .sidebar-content { padding-top: 1.25rem; }
@@ -152,9 +142,7 @@ footer .pagination-links .link-title { font-size: 1rem; font-weight: 600; }
   .docs-theme-desktop { display: none; }
   .docs-bar.cv-bar { gap: var(--cv-s2); }
   [data-has-sidebar] .docs-bar.cv-bar { padding-inline-end: calc(var(--sl-menu-button-size) + 1.25rem); }
-  .docs-bar [data-open-modal] { width: 2.5rem; height: 2.5rem; padding: .5rem; }
   .docs-bar site-search { margin-inline: auto 0; }
-  .docs-bar dialog .dialog-frame { border-radius: 0; }
   .sidebar-content li a { padding-block: .65rem; }
 }
 @media (max-width: 365px) {

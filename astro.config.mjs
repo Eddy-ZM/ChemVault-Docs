@@ -3,8 +3,19 @@ import starlight from '@astrojs/starlight';
 import { unified } from '@astrojs/markdown-remark';
 import remarkGfm from 'remark-gfm';
 import { markPublicLinks } from './src/public-links.mjs';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
+
+// The deployed Pagefind entry script is cached for seven days. Invalidate its
+// URL when the document corpus or the locked indexer version changes.
+const corpus = new URL('./src/content/docs/', import.meta.url);
+const revision = createHash('sha256').update(readFileSync(new URL('./package-lock.json', import.meta.url)));
+for (const file of readdirSync(corpus, { recursive: true }).filter(f => /\.mdx?$/.test(f)).sort()) {
+  revision.update(file.replaceAll('\\', '/')).update(readFileSync(new URL(file, corpus)));
+}
 
 export default defineConfig({
+  vite: { define: { __DOCS_INDEX_KEY__: JSON.stringify(revision.digest('hex').slice(0, 16)) } },
   site: 'https://docs.chemvault.science',
   devToolbar: {
     enabled: false,
