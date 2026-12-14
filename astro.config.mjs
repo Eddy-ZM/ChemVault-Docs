@@ -14,6 +14,10 @@ for (const file of readdirSync(corpus, { recursive: true }).filter(f => /\.mdx?$
   revision.update(file.replaceAll('\\', '/')).update(readFileSync(new URL(file, corpus)));
 }
 
+const referenceGroup = (label, directory) => ({
+  label, collapsed: true, items: [{ autogenerate: { directory } }],
+});
+
 export default defineConfig({
   vite: { define: { __DOCS_INDEX_KEY__: JSON.stringify(revision.digest('hex').slice(0, 16)) } },
   site: 'https://docs.chemvault.science',
@@ -50,147 +54,72 @@ export default defineConfig({
         { tag: 'script', attrs: { src: '/cv/suite.js', defer: true } },
       ],
       sidebar: [
+        { label: '文档首页', link: '/' },
         {
-          label: '文档首页',
-          link: '/',
-        },
-        {
-          label: '使用手册',
+          label: '开始使用',
           items: [
-            {
-              label: '总览',
-              slug: 'manual',
-            },
-            {
-              label: '产品地图',
-              slug: 'manual/product-map',
-            },
-            {
-              label: '公开产品索引',
-              slug: 'manual/suite-content-index',
-            },
-            {
-              label: '集成契约',
-              slug: 'manual/integration-contracts',
-            },
-            {
-              label: '快速开始',
-              slug: 'manual/getting-started',
-            },
-            {
-              label: '主站与中文站',
-              slug: 'manual/chemvault-website',
-            },
-            {
-              label: '知识库与分子工作站',
-              slug: 'manual/knowledge-records',
-            },
-            {
-              label: 'Lab',
-              slug: 'manual/lab',
-            },
-            {
-              label: 'Files',
-              slug: 'manual/files',
-            },
-            {
-              label: 'Mail',
-              slug: 'manual/mail',
-            },
-            {
-              label: 'User Center',
-              slug: 'manual/user-center',
-            },
-            {
-              label: '角色与权限',
-              slug: 'manual/roles-permissions',
-            },
-            {
-              label: 'Notifications',
-              slug: 'manual/notifications',
-            },
-            {
-              label: '数据生命周期',
-              slug: 'manual/data-lifecycle',
-            },
-            {
-              label: 'Molecule Studio',
-              slug: 'manual/molecule-studio',
-            },
-            {
-              label: 'Apple App',
-              slug: 'manual/apple-apps',
-            },
-            {
-              label: 'Download Center',
-              slug: 'manual/download-center',
-            },
-            {
-              label: '跨产品工作流',
-              slug: 'manual/workflows',
-            },
-            {
-              label: '术语表',
-              slug: 'manual/glossary',
-            },
-            {
-              label: 'FAQ 与排障',
-              slug: 'manual/faq-troubleshooting',
-            },
-            {
-              label: '相关链接',
-              slug: 'manual/links',
-            },
+            { label: '快速开始', slug: 'manual/getting-started' },
+            { label: '选择原子、测量与标注', slug: 'manual/knowledge-records' },
+            { label: '保存、备份与恢复', slug: 'manual/workspace-backup' },
+            { label: '常见问题与排障', slug: 'manual/faq-troubleshooting' },
+            { label: '产品地图', slug: 'manual/product-map' },
           ],
         },
         {
-          label: '产品说明归档',
+          label: '产品与服务',
+          collapsed: true,
           items: [
-            {
-              label: 'Product Overview',
-              slug: 'projects/commercial-overview',
-            },
-            {
-              label: 'SaaS Operating Model',
-              slug: 'projects/saas-operating-model',
-            },
-            {
-              label: 'Feature Matrix',
-              slug: 'projects/feature-matrix',
-            },
-            {
-              label: 'Roadmap',
-              slug: 'projects/roadmap',
-            },
-            {
-              label: 'Changelog',
-              slug: 'projects/changelog',
-            },
+            { label: '使用手册总览', slug: 'manual' },
+            { label: '主站与中文站', slug: 'manual/chemvault-website' },
+            { label: 'Molecule Studio', slug: 'manual/molecule-studio' },
+            { label: 'Files', slug: 'manual/files' },
+            { label: 'Lab', slug: 'manual/lab' },
+            { label: '跨产品工作流', slug: 'manual/workflows' },
+            { label: 'Mail', slug: 'manual/mail' },
+            { label: 'Notifications', slug: 'manual/notifications' },
+            { label: 'Download Center', slug: 'manual/download-center' },
+            { label: 'Apple App', slug: 'manual/apple-apps' },
+          ],
+        },
+        {
+          label: '账号与数据',
+          collapsed: true,
+          items: [
+            { label: 'User Center', slug: 'manual/user-center' },
+            { label: '角色与权限', slug: 'manual/roles-permissions' },
+            { label: '数据生命周期', slug: 'manual/data-lifecycle' },
+          ],
+        },
+        {
+          label: '参考与集成',
+          collapsed: true,
+          items: [
+            { label: '术语表', slug: 'manual/glossary' },
+            { label: '相关链接', slug: 'manual/links' },
+            { label: '公开产品索引', slug: 'manual/suite-content-index' },
+            { label: '集成契约', slug: 'manual/integration-contracts' },
           ],
         },
         {
           label: '化学参考',
+          collapsed: true,
           items: [
-            {
-              label: 'Chemistry Notes',
-              slug: 'chemistry',
-            },
-            {
-              label: 'Reagent Passports',
-              slug: 'reagents',
-            },
-            {
-              label: 'Lab Guides',
-              slug: 'lab-guides',
-            },
-            {
-              label: 'Downloads',
-              slug: 'downloads',
-            },
-            {
-              label: 'CHEM10712',
-              slug: 'uom-chemistry/chem10712',
-            },
+            referenceGroup('反应和机理', 'chemistry'),
+            referenceGroup('试剂资料', 'reagents'),
+            referenceGroup('实验指南', 'lab-guides'),
+            referenceGroup('学习资料', 'downloads'),
+            { label: 'CHEM10712 课程索引', slug: 'uom-chemistry/chem10712' },
+            referenceGroup('CHEM10712 课程讲义', 'UoM Chemistry/CHEM10712'),
+            referenceGroup('CHEM10712 知识点', 'UoM Chemistry/CHEM10712_knowledge_points'),
+          ],
+        },
+        {
+          label: '归档与迁移',
+          collapsed: true,
+          items: [
+            { label: 'Extract 迁移说明', slug: 'manual/extract' },
+            referenceGroup('历史产品说明', 'projects'),
+            referenceGroup('早期学习指南', 'getting-started'),
           ],
         },
         {

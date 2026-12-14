@@ -10,3 +10,34 @@ const summary = Astro.locals.starlightRoute.entry.data.description;
   <div class="docs-theme-desktop"><ThemeSelect /></div>
   <cv-tools site="docs"></cv-tools>
 </div>
+<script>
+  // A previously collapsed group or saved scroll position can hide the new
+  // page. Reveal only its ancestors, keeping other user choices intact.
+  const sidebar = document.getElementById('starlight__sidebar');
+  const active = sidebar?.querySelector('a[aria-current="page"]');
+  function revealCurrent() {
+    if (!sidebar?.clientHeight || !active) return;
+    let group = active.closest('details');
+    while (group) {
+      group.open = true;
+      group = group.parentElement?.closest('details') ?? null;
+    }
+    const box = sidebar.getBoundingClientRect();
+    const link = active.getBoundingClientRect();
+    if (link.top < box.top || link.bottom > box.bottom) {
+      sidebar.scrollTop += link.top - box.top - (box.height - link.height) / 2;
+    }
+  }
+  window.addEventListener('pageshow', () => requestAnimationFrame(revealCurrent));
+  const menu = document.querySelector('starlight-menu-button');
+  if (menu) {
+    // Starlight toggles the wrapper. Keep the actual control in sync for
+    // assistive technology on both click and keyboard dismissal.
+    const button = menu.querySelector('button');
+    new MutationObserver(() => {
+      const expanded = menu.getAttribute('aria-expanded') === 'true';
+      button?.setAttribute('aria-expanded', String(expanded));
+      if (expanded) requestAnimationFrame(revealCurrent);
+    }).observe(menu, { attributes: true, attributeFilter: ['aria-expanded'] });
+  }
+</script>
