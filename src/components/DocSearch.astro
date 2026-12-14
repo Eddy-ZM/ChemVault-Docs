@@ -3,10 +3,10 @@ import { Icon } from '@astrojs/starlight/components';
 import '../styles/search.css';
 ---
 <site-search>
-  <button type="button" data-open-modal disabled aria-haspopup="dialog" aria-label="搜索文档">
+  <button type="button" data-open-modal disabled aria-haspopup="dialog" aria-labelledby="doc-open-label doc-open-shortcut">
     <Icon name="magnifier" size="1.125rem" />
-    <span>搜索文档</span>
-    <kbd></kbd>
+    <span id="doc-open-label">搜索文档</span>
+    <kbd id="doc-open-shortcut"></kbd>
   </button>
   <dialog aria-labelledby="doc-search-label">
     <div class="doc-search-frame" id="starlight__search">
