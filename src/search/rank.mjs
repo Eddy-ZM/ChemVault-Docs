@@ -25,9 +25,20 @@ export function parseSearch(raw) {
 
 function snippet(source, term) {
   const text = source.replace(/\s+/gu, ' ').trim();
-  const start = Math.max(0, text.toLowerCase().indexOf(term) - 36);
-  const end = Math.min(text.length, start + 122);
-  return (start ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+  if (text.length <= 122) return text;
+  const position = Math.max(0, text.toLowerCase().indexOf(term));
+  let start = Math.max(0, position - 36);
+  // Prefer a nearby sentence boundary and avoid cutting through a product name.
+  const nearby = text.slice(start, position).search(/[。！？]/u);
+  if (nearby >= 0) start += nearby + 1;
+  else if (start < 18) start = 0;
+  else start -= text.slice(0, start).match(/[a-z0-9-]{1,20}$/i)?.[0].length || 0;
+  let end = Math.min(text.length, start + 122);
+  if (end < text.length && /[a-z0-9-]/i.test(text[end])) {
+    end += text.slice(end).match(/^[a-z0-9-]{1,20}/i)?.[0].length || 0;
+  }
+  const prefix = start && !/[。！？]/u.test(text[start - 1]) ? '…' : '';
+  return prefix + text.slice(start, end).trim() + (end < text.length ? '…' : '');
 }
 
 // Pagefind provides candidates, full document text and section anchors. Its native

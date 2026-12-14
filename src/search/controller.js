@@ -118,6 +118,13 @@ export function setupSearch(root) {
         if (!current()) return;
         const matches = await searchDocs(api, query, current);
         if (!current()) return;
+        // A missing .pf_index chunk is logged, not rejected, by Pagefind.
+        // Before declaring no hits, check that this index can still find the
+        // site name. The probe never contributes to displayed results.
+        if (!matches.length && !(await api.search('ChemVault')).results.length) {
+          throw new Error('Search index unavailable');
+        }
+        if (!current()) return;
         clearTimeout(deadline);
         rows = matches;
         showMore();

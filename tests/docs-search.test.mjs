@@ -38,6 +38,13 @@ test('preserve English multiword queries, quoted phrases and empty results', () 
   assert.equal(match(doc, 'qzxwvuncatalogued'), null);
 });
 
+test('short summaries are kept intact, and longer extracts can start at a sentence boundary', () => {
+  const description = '在 Molecular Workbench 保存笔记和结构，导出 .cvault 工作区备份。';
+  assert.equal(match(page('备份', '', description), '工作区备份').excerpt, description);
+  const text = '第一段'.repeat(50) + '。在 Molecular Workbench 使用工作区备份。';
+  assert.equal(match(page('备份', text), '工作区备份').excerpt, '在 Molecular Workbench 使用工作区备份。');
+});
+
 test('Pagefind candidates are deduplicated, reranked and cancelled before stale fragments are fetched', async () => {
   let reads = 0;
   const candidate = (id, score, doc) => ({ id, score, data: async () => { reads++; return doc; } });
