@@ -1,7 +1,22 @@
 ---
 title: 产品地图
-description: 对照化学知识库、分子工作站、本地个人空间及各项独立服务，选择适合任务的入口。
+description: 对比 Molecular Workbench、Molecule Studio 和 ChemVault Molecular Model（Windows）的输入格式、联网要求、工作区与导出。
 ---
+
+## 选择分子工具
+
+| 任务 | 工具与操作 |
+| --- | --- |
+| 从知识条目打开结构，测量键长、键角并保存笔记 | [Molecular Workbench](https://chemvault.science/workbench)。在条目中选择 **Open in Workbench**，或打开不超过 2 MiB 的 V2000 MOL、SDF。测量需要三维坐标。[跟着示例操作](/manual/knowledge-records/)。 |
+| 自己画结构、输入 SMILES，或打开已有坐标文件 | [Molecule Studio](https://model.chemvault.science/molecule/)。[绘图](https://model.chemvault.science/molecule/?mode=draw)和[读取坐标文件](https://model.chemvault.science/molecule/?mode=upload)在本地完成，支持不超过 8 MiB 的 MOL、SDF、XYZ、PDB、CIF。[从 SMILES 生成三维结构](https://model.chemvault.science/molecule/?mode=smiles)、查名称和 PDB ID 需要联网。 |
+| 在 Windows 管理本机项目、调用本机计算引擎 | [ChemVault Molecular Model（Windows）](https://download.chemvault.science/apps/chemvault-molecular-model/)。用坐标文件或 SMILES 开始。所需计算引擎要另行安装和配置。[查看安装说明](/manual/download-center/#windows-分子工具)。 |
+
+## 结构和笔记怎样带走
+
+- **Molecular Workbench** 在 [My Vault](https://chemvault.science/vault) 保存当前浏览器的工作区和收藏。[导出 .cvault 备份](/manual/workspace-backup/)可在新浏览器中恢复原件、视图、笔记、标注、测量和附件。登录账号不会同步这些内容，Files 也不会自动收到它们。
+- **Molecule Studio** 中的 [My Molecules](https://model.chemvault.science/molecules/) 显示账号权限、配额及当前环境可用的项目和计算历史。它和 My Vault 分开。Windows 桌面项目及本机计算历史留在那台电脑上。
+- **交换结构**时，两款网页工具可使用符合上述限制的 V2000 MOL 或 SDF。工作站导出所选记录的原子、键和坐标，SDF 还保留该记录的数据字段。结构文件不含工作区笔记，也不包含 SDF 中未选中的记录。
+- **Molecule Studio** 可以按原格式下载坐标文件。PDB、XYZ 或 CIF 文件需要先用支持转换的工具另存为兼容格式，再核对键和坐标。[导出的 SMILES 或 PNG](/manual/molecule-studio/#导出)不能恢复原来的三维坐标或工作区。
 
 ## 主站
 
@@ -11,7 +26,7 @@ description: 对照化学知识库、分子工作站、本地个人空间及各�
 | --- | --- |
 | [Knowledge](https://chemvault.science/knowledge) | 阅读学习指南，按类型与主题查找公开记录。 |
 | [Molecules](https://chemvault.science/molecules) | 根据名称、分子式或标识符查找分子。 |
-| [Workbench](https://chemvault.science/workbench) | 查看结构、测量、标注并保存自己的工作。 |
+| [Molecular Workbench](https://chemvault.science/workbench) | 查看结构、测量、标注并保存自己的工作。 |
 | [My Vault](https://chemvault.science/vault) | 管理这个浏览器保存的工作区、收藏和备份。 |
 
 ## 公开入口
@@ -33,7 +48,7 @@ description: 对照化学知识库、分子工作站、本地个人空间及各�
 | User Center | [user.chemvault.science](https://user.chemvault.science) | 账号、资料、安全、服务权限、数据导出与账号删除。 |
 | Notifications | [notify.chemvault.science](https://notify.chemvault.science) | 通知、消息、产品更新和返回权威产品的深链接。 |
 | Mail | [mail.chemvault.science](https://mail.chemvault.science) | 邮箱、邮件客户端配置和邮件管理。 |
-| Molecule Studio | [model.chemvault.science/molecule](https://model.chemvault.science/molecule) | 分子搜索、SMILES、绘制、PDB 与三维查看。 |
+| Molecule Studio | [打开网页工具](https://model.chemvault.science/molecule/) | [分子搜索、绘制与三维查看教程](/manual/molecule-studio/)。 |
 | Forms | [forms.chemvault.science](https://forms.chemvault.science) | 私密反馈、Bug、合规与安全报告。 |
 
 ## 边界原则

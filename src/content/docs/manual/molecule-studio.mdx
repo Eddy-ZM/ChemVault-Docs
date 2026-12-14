@@ -1,28 +1,27 @@
 ﻿---
 title: Molecule Studio 教程
-description: 分子搜索、SMILES 输入、二维绘制、结构文件上传、PDB 加载、三维查看和导出说明。
+description: 在 Molecule Studio 绘图和读取坐标文件，确认哪些操作需要联网，以及如何下载原格式结构、SMILES 或 PNG。
 ---
 
-ChemVault Molecule Studio 是分子结构查看、建模输入和三维可视化工具。它包含网站端 Molecule Studio 和 Apple App。
+[Molecule Studio](https://model.chemvault.science/molecule/) 用于在网页中绘制或加载结构、查看三维模型。已从知识条目打开分子、想测量并写笔记时，请使用 [Molecular Workbench](/manual/knowledge-records/)。需要调用本机计算引擎时，请查看 [ChemVault Molecular Model（Windows）](/manual/download-center/#windows-分子工具)。
 
 ## 入口
 
-- 网站端：[https://model.chemvault.science/molecule](https://model.chemvault.science/molecule)
-- 核心功能可匿名使用。
-- 登录后可进入 Profile、My Molecules、Settings 等账号空间入口。
+- 可以不登录就[绘制结构](https://model.chemvault.science/molecule/?mode=draw)或[打开文件](https://model.chemvault.science/molecule/?mode=upload)。
+- [My Molecules](https://model.chemvault.science/molecules/) 显示账号权限、配额和当前环境的本地项目及计算历史。桌面项目留在对应电脑上。这里不会自动读取或更新主站的 [My Vault](/manual/workspace-backup/)。
 
 ## 工作台布局
 
-网站端采用左右分区。
+在输入区选择结构来源，再在输出区核对模型和来源信息。
 
 | 区域 | 用途 |
 | --- | --- |
-| 2D Input Workspace | 搜索、输入 SMILES、绘制、上传文件或加载 PDB。 |
+| 2D Input Workspace | 搜索、输入 SMILES、绘制、打开文件或加载 PDB。 |
 | 3D Output Workspace | 查看三维结构、属性、显示模式和导出。 |
 
 ## Search by Name / CID
 
-适合用名称或 PubChem CID 快速加载小分子。
+在 [Search](https://model.chemvault.science/molecule/?mode=search) 输入名称或 PubChem CID，点击 **Search PubChem** 后联网查询。请勿提交尚未公开的研究名称或结构。
 
 示例：
 
@@ -39,15 +38,15 @@ ChemVault Molecule Studio 是分子结构查看、建模输入和三维可视化
 
 | 输入方式 | 适合场景 |
 | --- | --- |
-| Search | 已知常见名称或 PubChem CID。 |
-| SMILES | 已有结构字符串，需要快速生成三维视图。 |
-| Draw | 需要画简单结构、环或官能团。 |
-| Upload | 已有 `.mol`、`.sdf`、`.xyz`、`.pdb`、`.cif` 等结构文件。 |
-| PDB | 需要查看蛋白、核酸或复合物结构。 |
+| [Search](https://model.chemvault.science/molecule/?mode=search) | 有名称或 PubChem CID，点击查询后联网检索。 |
+| [SMILES](https://model.chemvault.science/molecule/?mode=smiles) | 有结构字符串，确认加载后在线生成三维结构。 |
+| [Draw](https://model.chemvault.science/molecule/?mode=draw) | 本地绘制结构。点击 **Generate 3D Model** 后在线生成三维结构。 |
+| [Upload](https://model.chemvault.science/molecule/?mode=upload) | 本地读取 MOL、SDF、XYZ、PDB、CIF 坐标文件。SMILES 文本文件加载时需要联网。 |
+| [PDB](https://model.chemvault.science/molecule/?mode=pdb) | 用 PDB ID 联网加载结构。已有 PDB 文件时可直接在 Upload 打开。 |
 
 ## Enter SMILES
 
-SMILES 是线性分子结构表示法。你可以粘贴或手动输入 SMILES，然后点击 Load SMILES。
+SMILES 是线性分子结构表示法。输入或粘贴时可以先在本地编辑。点击 **Load SMILES** 会将结构字符串发送给在线服务，用于生成三维模型和计算属性。请先确认可以提交这段内容。
 
 示例：
 
@@ -88,7 +87,7 @@ Draw 用于基础二维结构绘制。
 
 ## Upload Structure File
 
-网站端单个文件上限为 8 MB。
+进入 **Upload**，点击 **Choose File** 选择文件，核对文件名和类型后点击 **Load File**。单个文件上限为 8 MiB。
 
 支持格式：
 
@@ -101,11 +100,11 @@ Draw 用于基础二维结构绘制。
 - `.smiles`
 - `.txt`
 
-SMILES 文本文件会读取首个有效结构字符串。
+MOL、SDF、XYZ、PDB 和 CIF 在浏览器本地读取。加载 `.smi`、`.smiles` 或 `.txt` 时，只取首个非空行中第一段由空白隔开的字符串作为 SMILES，发送给在线服务。其他行不会批量加载。
 
 ## Load PDB Structure
 
-PDB 模式用于加载蛋白质或核酸结构。
+PDB 模式用于按 ID 加载结构。输入 ID 后点击 **Load PDB**，由在线服务查询。
 
 示例：
 
@@ -169,14 +168,13 @@ Structure Details 面板显示：
 
 ## 导出
 
-支持导出：
+| 输出 | 文件包含什么 |
+| --- | --- |
+| 坐标文件 | 按当前结构的原格式下载，保留坐标文本。不能通过更换扩展名将 PDB 转成 MOL。 |
+| SMILES | 当前编辑的结构字符串，保存为 `.smi`。尚未重新加载时可能与三维视图不同，不保留原始三维坐标。 |
+| PNG | 当前视图的静态图像，不能用作可编辑的分子结构。 |
 
-- SMILES
-- Molfile
-- SDF
-- XYZ
-- PDB
-- PNG 三维视图图片
+离开前请下载要保留的文件。要带到 [Molecular Workbench](https://chemvault.science/workbench) 测量，请使用带三维坐标、不超过 2 MiB 的 V2000 MOL 或 SDF，再核对原子、键和坐标。两款网页工具的文件交换与保存范围详见[产品地图](/manual/product-map/#结构和笔记怎样带走)。
 
 ## 常见错误处理
 
@@ -184,7 +182,7 @@ Structure Details 面板显示：
 - SMILES 加载失败时，检查括号、环编号、芳香性和非法字符。
 - PDB 加载失败时，确认 ID 是四位编号。
 - 三维视图为空时，清空后重新加载结构，并切换显示模式。
-- 上传文件失败时，检查格式和 8 MB 限制。
+- 读取文件失败时，检查格式和 8 MiB 限制。网络故障时，可先下载或保留原件。
 
 ## Apple App
 
@@ -192,7 +190,7 @@ Apple App 提供 Search、SMILES、Draw、PDB、Library、Account。详情见 [A
 
 ## 相关链接
 
-- [Molecule Studio](https://model.chemvault.science/molecule)
+- [Molecule Studio](https://model.chemvault.science/molecule/)
 - [Apple App 教程](/manual/apple-apps/)
 - [FAQ 与排障](/manual/faq-troubleshooting/)
 - [术语表](/manual/glossary/)

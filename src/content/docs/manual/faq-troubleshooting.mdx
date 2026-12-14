@@ -9,6 +9,7 @@ description: ChemVault 登录、权限、文件上传、AI 提取、邮件、通
 
 | 现象 | 处理方式 |
 | --- | --- |
+| 忘记密码或无法登录 | 尝试已绑定的其他登录方式，或按[账号恢复指引](/manual/user-center/#无法登录时)提交私密工单。 |
 | 能打开 User Center，但打不开某个产品 | 检查该产品的 Service Access。 |
 | 打开管理页面提示无权限 | 检查 Page Access、角色或 Direct Permission。 |
 | 生产域名返回 403 | 先确认是否已登录；如果是命令行或机器人请求，可能被访问策略拦截。 |
@@ -55,6 +56,14 @@ description: ChemVault 登录、权限、文件上传、AI 提取、邮件、通
 | Webhook 没收到事件 | 检查 endpoint、签名验证、事件类型和 delivery 状态。 |
 | 广播没有发给目标用户 | 检查 User Segment 和发送范围。 |
 
+## Molecular Workbench
+
+| 现象 | 处理方式 |
+| --- | --- |
+| 无法测量 | 确认使用带三维坐标的结构，清空旧选择后，按顺序选择两个或三个原子。[查看操作示例](/manual/knowledge-records/)。 |
+| 本地结构打不开 | 核对文件是否为不超过 2 MiB 的 V2000 MOL 或 SDF。PDB、XYZ、CIF 请选择 [Molecule Studio 的文件入口](https://model.chemvault.science/molecule/?mode=upload)。 |
+| 登录后找不到笔记 | 在原设备和浏览器中打开 **My Vault**，用[工作区备份](/manual/workspace-backup/)迁移。Files 和 My Molecules 不会自动保存工作站的笔记。 |
+
 ## Molecule Studio
 
 | 现象 | 处理方式 |
@@ -63,14 +72,14 @@ description: ChemVault 登录、权限、文件上传、AI 提取、邮件、通
 | SMILES 无法加载 | 检查括号、环编号、芳香性写法和是否包含无效字符。 |
 | PDB 加载失败 | 确认 PDB ID 是四位编号，或稍后重试外部结构源。 |
 | 3D 视图为空 | 重新加载结构，切换显示模式，或清空后重新输入。 |
-| 上传结构文件失败 | 检查格式和 8 MB 上限。 |
+| 打开结构文件失败 | [核对文件格式](/manual/molecule-studio/#upload-structure-file)和 8 MiB 上限。加载 SMILES 文本需要联网。 |
 
 ## Docs 和链接
 
 | 现象 | 处理方式 |
 | --- | --- |
-| 找不到某个教程 | 使用左侧导航或搜索，优先查看“使用手册”分组。 |
-| 前后页导航文字看不清 | 已在主题样式中覆盖浅色模式文字颜色。 |
+| 找不到某个教程 | 打开目录的“开始使用”分组，或使用[文档搜索快捷键](/manual/chemvault-website/#用键盘搜索)。 |
+| 搜索提示索引无法读取 | 检查网络后点击 **重试**。也可以按 **Esc** 关闭搜索，从目录进入。 |
 | 外部站点要求登录 | 先从 User Center 登录，再打开目标产品。 |
 | 公开站点命令行检查返回 403 | 这通常是访问策略，不代表浏览器访问一定失败。 |
 
