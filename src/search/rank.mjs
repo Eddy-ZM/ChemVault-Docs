@@ -66,9 +66,18 @@ export function matchDocument(doc, search) {
   if (!best) return null;
 
   const { term, weight, heading } = best;
-  const text = summary.includes(term) || (!body.includes(term) && description) ? description : doc.content;
+  // Pagefind can match a single character or a stem. Only use an indexed
+  // passage if it contains the whole phrase and identifies a heading on this page.
+  const passage = !heading && !name.includes(term) && body.includes(term) && search.terms.includes(term)
+    ? doc.sub_results?.find(({ anchor, plain_excerpt }) =>
+        anchor?.id && fold(plain_excerpt).includes(term) &&
+        headings.some(h => h.id === anchor.id && h.element === anchor.element && h.text === anchor.text))
+    : undefined;
+  const target = heading ?? passage?.anchor;
+  const text = passage?.plain_excerpt ??
+    (summary.includes(term) || (!body.includes(term) && description) ? description : doc.content);
   return {
-    title, path: doc.url, section: heading?.text, fragment: heading?.id,
+    title, path: doc.url, section: target?.text, fragment: target?.id,
     excerpt: snippet(text, term), term, weight,
   };
 }
