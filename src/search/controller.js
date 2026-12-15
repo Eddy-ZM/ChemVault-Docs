@@ -1,4 +1,4 @@
-import { docsHref, searchDocs } from './rank.mjs';
+import { docsHref, searchDocs, termIndex } from './rank.mjs';
 import { searchShortcut } from './shortcut.mjs';
 
 const apple = /Mac|iPhone|iPad|iPod/i.test(navigator.platform);
@@ -28,7 +28,7 @@ function loadIndex() {
 }
 
 function highlight(parent, text, term) {
-  const position = text.toLowerCase().indexOf(term);
+  const position = termIndex(text.toLowerCase(), term);
   if (position === -1) {
     parent.textContent = text;
     return;

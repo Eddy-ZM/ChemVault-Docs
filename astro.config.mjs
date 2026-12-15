@@ -47,12 +47,12 @@ export default defineConfig({
       head: [
         { tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: '/cv/inter-400-v1.woff2', crossorigin: 'anonymous' } },
         { tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: '/cv/inter-600-v1.woff2', crossorigin: 'anonymous' } },
-        { tag: 'link', attrs: { rel: 'preload', as: 'style', href: designUrl('/cv/shell.css?v=41d26712be3e') } },
-        { tag: 'link', attrs: { rel: 'stylesheet', href: designUrl('/cv/design.css?v=41d26712be3e') } },
+        { tag: 'link', attrs: { rel: 'preload', as: 'style', href: designUrl('/cv/shell.css?v=693edef40b51') } },
+        { tag: 'link', attrs: { rel: 'stylesheet', href: designUrl('/cv/design.css?v=693edef40b51') } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/assets/chemvault-apple-touch-icon.png' } },
         { tag: 'meta', attrs: { name: 'application-name', content: 'ChemVault Docs' } },
         { tag: 'meta', attrs: { name: 'theme-color', content: '#f7f8fa' } },
-        { tag: 'script', attrs: { src: designUrl('/cv/suite.js?v=41d26712be3e'), defer: true } },
+        { tag: 'script', attrs: { src: designUrl('/cv/suite.js?v=693edef40b51'), defer: true } },
       ],
       sidebar: [
         { label: '文档首页', link: '/' },

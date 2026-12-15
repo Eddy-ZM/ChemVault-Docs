@@ -1,10 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { docsHref, matchDocument, parseSearch, searchDocs } from '../src/search/rank.mjs';
+import { docsHref, matchDocument, parseSearch, searchDocs, termIndex } from '../src/search/rank.mjs';
 import { searchShortcut } from '../src/search/shortcut.mjs';
 
 const page = (title, content, description = '') => ({ meta: { title, description }, content });
 const match = (doc, query) => matchDocument(doc, parseSearch(query));
+
+test('format queries land on the transfer heading and highlight the file type, not a product name', () => {
+  const doc = {
+    ...page('Molecule Studio', 'Draw Molecule. 打开MOL或SDF文件。'),
+    anchors: [
+      { element: 'h2', id: 'draw', text: 'Draw Molecule' },
+      { element: 'h3', id: 'transfer', text: '打开 MOL 或 SDF 文件' },
+    ],
+  };
+  for (const query of ['mol', 'MOL', 'ＭＯＬ', 'SDF']) {
+    const result = match(doc, query);
+    assert.equal(result.fragment, 'transfer');
+    assert.equal(result.weight, 9);
+  }
+  assert.equal(match(page('Molecular Workbench', 'Draw Molecule'), 'MOL'), null);
+  assert.equal(match(page('MOL2', 'SMILES'), 'SMI'), null);
+  assert.equal(match(page('MOL2', 'SMILES'), 'mol'), null);
+  assert.equal(termIndex('molecule.mol', 'mol'), 9);
+  assert.equal(termIndex('打开mol文件', 'mol'), 2);
+  assert.equal(termIndex('mol/sdf', 'sdf'), 4);
+});
 
 test('a full chemical name or phrase cannot match unrelated Chinese characters', () => {
   const environment = page('糖环结构', '环的大小受环境影响');

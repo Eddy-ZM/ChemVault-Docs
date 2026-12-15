@@ -10,6 +10,21 @@ const names = [
 const clean = (value = '') => value.normalize('NFKC').replace(/\s+/gu, ' ').trim();
 const fold = (value) => clean(value).toLowerCase();
 
+// A file extension can touch Chinese text or a period, but "Molecule"
+// and "SMILES" should not count as references to MOL and SMI files.
+const formats = new Set(['mol', 'sdf', 'pdb', 'cif', 'xyz', 'smi', 'txt', 'cvault']);
+export function termIndex(text, term) {
+  if (!formats.has(term)) return text.indexOf(term);
+  let at = text.indexOf(term);
+  while (at !== -1) {
+    const left = text.charAt(at - 1), right = text.charAt(at + term.length);
+    if (!/[a-z0-9]/i.test(left + right)) return at;
+    at = text.indexOf(term, at + term.length);
+  }
+  return -1;
+}
+const contains = (text, term) => termIndex(text, term) !== -1;
+
 export function parseSearch(raw) {
   const input = fold(raw);
   const quoted = /^["“](.*)["”]$/u.exec(input);
@@ -26,7 +41,7 @@ export function parseSearch(raw) {
 function snippet(source, term) {
   const text = source.replace(/\s+/gu, ' ').trim();
   if (text.length <= 122) return text;
-  const position = Math.max(0, text.toLowerCase().indexOf(term));
+  const position = Math.max(0, termIndex(text.toLowerCase(), term));
   let start = Math.max(0, position - 36);
   // Prefer a nearby sentence boundary and avoid cutting through a product name.
   const nearby = text.slice(start, position).search(/[。！？]/u);
@@ -52,30 +67,30 @@ export function matchDocument(doc, search) {
   let best;
   for (const term of search.terms) {
     if (!term) continue;
-    const heading = headings.find(h => fold(h.text).includes(term));
-    const level = name === term ? 6 : name.includes(term) ? 5 : heading ? 4 :
-      summary.includes(term) ? 3 : body.includes(term) ? 2 : 0;
+    const heading = headings.find(h => contains(fold(h.text), term));
+    const level = name === term ? 6 : contains(name, term) ? 5 : heading ? 4 :
+      contains(summary, term) ? 3 : contains(body, term) ? 2 : 0;
     const weight = 2 * level + Number(term === search.query);
     if (level && (!best || weight > best.weight)) {
       best = { term, weight, heading };
     }
   }
-  if (!best && search.words.length > 1 && search.words.every(word => fields.some(text => text.includes(word)))) {
-    best = { term: search.words.find(word => body.includes(word)) || search.words[0], weight: 1 };
+  if (!best && search.words.length > 1 && search.words.every(word => fields.some(text => contains(text, word)))) {
+    best = { term: search.words.find(word => contains(body, word)) || search.words[0], weight: 1 };
   }
   if (!best) return null;
 
   const { term, weight, heading } = best;
   // Pagefind can match a single character or a stem. Only use an indexed
   // passage if it contains the whole phrase and identifies a heading on this page.
-  const passage = !heading && !name.includes(term) && body.includes(term) && search.terms.includes(term)
+  const passage = !heading && !contains(name, term) && contains(body, term) && search.terms.includes(term)
     ? doc.sub_results?.find(({ anchor, plain_excerpt }) =>
-        anchor?.id && fold(plain_excerpt).includes(term) &&
+        anchor?.id && contains(fold(plain_excerpt), term) &&
         headings.some(h => h.id === anchor.id && h.element === anchor.element && h.text === anchor.text))
     : undefined;
   const target = heading ?? passage?.anchor;
   const text = passage?.plain_excerpt ??
-    (summary.includes(term) || (!body.includes(term) && description) ? description : doc.content);
+    (contains(summary, term) || (!contains(body, term) && description) ? description : doc.content);
   return {
     title, path: doc.url, section: target?.text, fragment: target?.id,
     excerpt: snippet(text, term), term, weight,

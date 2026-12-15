@@ -102,6 +102,15 @@ Draw 用于基础二维结构绘制。
 
 MOL、SDF、XYZ、PDB 和 CIF 在浏览器本地读取。加载 `.smi`、`.smiles` 或 `.txt` 时，只取首个非空行中第一段由空白隔开的字符串作为 SMILES，发送给在线服务。其他行不会批量加载。
 
+### 在 Workbench 与 Studio 之间传递 MOL 或 SDF
+
+1. 在 Molecular Workbench 的 **Export** 中选择 MOL 或 SDF。要保留笔记、测量、标注和附件，请另外[导出工作区备份](/manual/workspace-backup/#选择要导出的内容)。
+2. 打开 [Studio 的文件入口](https://model.chemvault.science/molecule/?mode=upload)，点击 **Choose File**，在浏览器下载目录或自己指定的位置找到文件。核对文件名，再点击 **Load File**。
+3. 在三维视图中旋转结构，或切换原子标签。要把坐标带回 Workbench，在 **Export** 点击原格式按钮 **MOL** 或 **SDF**。旋转和显示选项不会改写坐标。
+4. 在 [Workbench 文件入口](https://chemvault.science/workbench?open=file) 打开刚下载的文件。可传递的格式是 V2000 MOL 或 SDF，文件上限为 2 MiB。测量需要三维坐标。
+
+Studio 显示 SDF 的首条记录，下载时保留原文件中的其他记录和字段。转发前请检查文件内容。只想保留一个结构时，先在 Workbench 中选择该记录，再导出结构文件。
+
 ## Load PDB Structure
 
 PDB 模式用于按 ID 加载结构。输入 ID 后点击 **Load PDB**，由在线服务查询。
@@ -183,8 +192,8 @@ MOL 和 SDF 不包含工作区笔记、测量和标注。要在另一台设备�
 - 名称搜索不到时，改用 PubChem CID 或 SMILES。
 - SMILES 加载失败时，检查括号、环编号、芳香性和非法字符。
 - PDB 加载失败时，确认 ID 是四位编号。
-- 三维视图为空时，清空后重新加载结构，并切换显示模式。
-- 读取文件失败时，检查格式和 8 MiB 限制。网络故障时，可先下载或保留原件。
+- 三维视图为空时，先保留原件或下载当前坐标，再检查浏览器的 WebGL 支持。也可尝试 **Reset** 恢复视角。
+- 读取文件失败时，检查格式、坐标和 8 MiB 限制。请保留原件，重新选择完整文件。若已有模型，请先核对查看器显示的来源，再导出。
 
 ## Apple App
 
